@@ -1,18 +1,14 @@
-"""Synthetic CodeQL demo: intentionally use weak hashes on non-sensitive text."""
+"""Synthetic CodeQL demo: intentionally hash fake password data with MD5."""
 
 import hashlib
 
-
-def demo_digest() -> str:
-    """Return a repeatable digest for this demo only."""
-    return hashlib.md5(b"GHAS demo only").hexdigest()
+DEMO_ONLY_PASSWORD = "synthetic-password-not-a-credential"
 
 
-def demo_legacy_digest() -> str:
-    """Return a second repeatable digest to demonstrate weak-algorithm alerts."""
-    return hashlib.sha1(b"GHAS demo only").hexdigest()
+def demo_password_digest(password: str) -> str:
+    """Return an intentionally weak digest of synthetic demo input."""
+    return hashlib.md5(password.encode("utf-8")).hexdigest()
 
 
 if __name__ == "__main__":
-    print(demo_digest())
-    print(demo_legacy_digest())
+    print(demo_password_digest(DEMO_ONLY_PASSWORD))
