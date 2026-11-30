@@ -3,9 +3,10 @@
 ## GitHub Advanced Security demo
 
 This repository contains a small, synthetic CodeQL example. `demo/weak_hash.py`
-uses MD5 only to produce a repeatable demonstration digest; it does not process
-credentials or protect data. CodeQL should report the weak cryptographic
-algorithm so you can show a code-scanning alert without a vulnerable service.
+uses MD5 and SHA-1 only to produce repeatable demonstration digests; it does not
+process credentials or protect data. CodeQL should report the weak
+cryptographic algorithms so you can show code-scanning alerts without a
+vulnerable service.
 
 ### Run the example
 
