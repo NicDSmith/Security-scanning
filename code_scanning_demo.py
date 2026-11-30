@@ -1,4 +1,4 @@
-"""Synthetic CodeQL demo: intentionally use a weak hash on non-sensitive text."""
+"""Synthetic CodeQL demo: intentionally use weak hashes on non-sensitive text."""
 
 import hashlib
 
