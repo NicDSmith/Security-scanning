@@ -29,8 +29,8 @@ security-sensitive code.
 ### Secret-scanning demo
 
 `demo/fake-secrets.env.example` contains a dummy token documented by GitHub for
-testing secret scanning; it grants no access. Secret scanning and push
-protection are enabled for this repository. A push containing the fixture may
-be blocked. To demonstrate push protection, attempt the push and cancel it. To
-create a persistent alert, an authorized maintainer must explicitly allow the
-test-only value in GitHub; never bypass protection for a real credential.
+testing secret scanning; it grants no access. Secret scanning is enabled, while
+push protection depends on repository and account settings. To demonstrate
+push protection, attempt a push with it enabled and cancel the blocked push.
+To create a persistent alert, an authorized maintainer must explicitly allow
+the test-only value in GitHub; never bypass protection for a real credential.
