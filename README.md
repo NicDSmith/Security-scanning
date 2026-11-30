@@ -16,12 +16,13 @@ python code_scanning_demo.py
 
 ### View code-scanning results
 
-CodeQL default setup is already enabled for this repository. Keep using that
-setup; adding a separate CodeQL Actions workflow causes analysis uploads to
-fail. Push a change or open a pull request targeting `main`, then review the
-CodeQL results. After this change is merged to the default branch, the
-persistent alert is available under **Security → Code scanning**. The alert
-may be classified as a warning rather than an error.
+CodeQL default setup is already enabled for this repository. GitHub must detect
+Python and finish an analysis before this example produces an alert; this file
+is at the repository root to help language detection. After analysis completes,
+review results under **Security → Code scanning**. If Python is not included in
+the default setup, enable it there. Do not add a separate CodeQL Actions
+workflow while default setup is enabled, because the two configurations
+conflict. The alert may be classified as a warning rather than an error.
 
 This example intentionally demonstrates a weak hash; do not copy it into
 security-sensitive code.
@@ -40,7 +41,8 @@ the test-only value in GitHub; never bypass protection for a real credential.
 `demo/dependabot/requirements.txt` is a scan-only fixture pinned to
 `requests==2.19.1`, which is affected by
 [CVE-2018-18074](https://github.com/advisories/GHSA-x84v-xcm2-53pg). Do not
-install this fixture. Dependabot alerts and security updates are enabled for
-the repository; merge the manifest to the default branch to see the alert.
+install this fixture. Dependabot alerts and security updates are enabled, and
+the default branch currently has open Dependabot alerts for this dependency.
 
-The MD5 and SHA-1 calls in `code_scanning_demo.py` are the CodeQL demo findings.
+The MD5 and SHA-1 calls in `code_scanning_demo.py` are the intended CodeQL demo
+findings.
