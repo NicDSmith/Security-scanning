@@ -34,3 +34,13 @@ push protection depends on repository and account settings. To demonstrate
 push protection, attempt a push with it enabled and cancel the blocked push.
 To create a persistent alert, an authorized maintainer must explicitly allow
 the test-only value in GitHub; never bypass protection for a real credential.
+
+### Dependabot demo
+
+`demo/dependabot/requirements.txt` is a scan-only fixture pinned to
+`requests==2.19.1`, which is affected by
+[CVE-2018-18074](https://github.com/advisories/GHSA-x84v-xcm2-53pg). Do not
+install this fixture. Dependabot alerts and security updates are enabled for
+the repository; merge the manifest to the default branch to see the alert.
+
+The MD5 and SHA-1 calls in `demo/weak_hash.py` are the CodeQL demo findings.

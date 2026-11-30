@@ -1,0 +1,2 @@
+# Scan-only fixture for Dependabot. Do not install.
+requests==2.19.1
