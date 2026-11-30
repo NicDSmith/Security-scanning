@@ -2,11 +2,10 @@
 
 ## GitHub Advanced Security demo
 
-This repository contains a small, synthetic CodeQL example. `code_scanning_demo.py`
-uses MD5 and SHA-1 only to produce repeatable demonstration digests; it does not
-process credentials or protect data. CodeQL should report the weak
-cryptographic algorithms so you can show code-scanning alerts without a
-vulnerable service.
+This repository contains a small, synthetic CodeQL example.
+`code_scanning_demo.py` hashes a clearly fake password-like value with MD5 to
+trigger CodeQL's weak-sensitive-data-hashing query. It does not process real
+credentials or provide an authentication service.
 
 ### Run the example
 
@@ -44,5 +43,4 @@ the test-only value in GitHub; never bypass protection for a real credential.
 install this fixture. Dependabot alerts and security updates are enabled, and
 the default branch currently has open Dependabot alerts for this dependency.
 
-The MD5 and SHA-1 calls in `code_scanning_demo.py` are the intended CodeQL demo
-findings.
+The MD5 call in `demo_password_digest` is the intended CodeQL demo finding.
