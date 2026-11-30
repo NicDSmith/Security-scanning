@@ -25,3 +25,12 @@ may be classified as a warning rather than an error.
 
 This example intentionally demonstrates a weak hash; do not copy it into
 security-sensitive code.
+
+### Secret-scanning demo
+
+`demo/fake-secrets.env.example` contains a dummy token documented by GitHub for
+testing secret scanning; it grants no access. Secret scanning and push
+protection are enabled for this repository. A push containing the fixture may
+be blocked. To demonstrate push protection, attempt the push and cancel it. To
+create a persistent alert, an authorized maintainer must explicitly allow the
+test-only value in GitHub; never bypass protection for a real credential.
